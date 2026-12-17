@@ -1,0 +1,2000 @@
+<!DOCTYPE html>
+<html lang="mn" data-theme="dark" data-font="normal" data-spacing="normal" data-motion="normal">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ГҮҮР ХӨТӨЧ — Хүртээмжтэй Дижитал ба Нийгмийн Туслах</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    /* ==========================================================================
+       1. DESIGN TOKENS & HIGH-CONTRAST THEMES (WCAG AAA COMPLIANT)
+       ========================================================================== */
+    :root {
+      --bg-primary: #09090B;
+      --bg-secondary: #121216;
+      --bg-elevated: #18181D;
+      --text-primary: #FFFFFF;
+      --text-secondary: #E4E4E7;
+      --text-muted: #A1A1AA;
+      --accent-primary: #FACC15;
+      --accent-primary-text: #09090B;
+      --accent-secondary: #38BDF8;
+      --accent-secondary-text: #09090B;
+      --border-color: #3F3F46;
+      --border-strong: #FACC15;
+      --focus-ring: #38BDF8;
+      --danger: #F87171;
+      --success: #4ADE80;
+
+      --font-scale: 1;
+      --line-height-base: 1.6;
+      --letter-spacing-base: 0.01em;
+      --transition-speed: 0.2s;
+      --radius-sm: 10px;
+      --radius-md: 14px;
+      --radius-lg: 20px;
+    }
+
+    /* High-Contrast Light Theme */
+    html[data-theme="light"] {
+      --bg-primary: #FFFFFF;
+      --bg-secondary: #F4F4F5;
+      --bg-elevated: #E4E4E7;
+      --text-primary: #09090B;
+      --text-secondary: #18181B;
+      --text-muted: #3F3F46;
+      --accent-primary: #0033CC;
+      --accent-primary-text: #FFFFFF;
+      --accent-secondary: #B45309;
+      --accent-secondary-text: #FFFFFF;
+      --border-color: #27272A;
+      --border-strong: #0033CC;
+      --focus-ring: #0033CC;
+      --danger: #B91C1C;
+      --success: #15803D;
+    }
+
+    /* Yellow-on-Black Classic Theme */
+    html[data-theme="yellow-black"] {
+      --bg-primary: #000000;
+      --bg-secondary: #0A0A00;
+      --bg-elevated: #141400;
+      --text-primary: #FACC15;
+      --text-secondary: #FEF08A;
+      --text-muted: #EAB308;
+      --accent-primary: #FACC15;
+      --accent-primary-text: #000000;
+      --accent-secondary: #FFFFFF;
+      --accent-secondary-text: #000000;
+      --border-color: #FACC15;
+      --border-strong: #FFFFFF;
+      --focus-ring: #FFFFFF;
+      --danger: #FF6B6B;
+      --success: #69DB7C;
+    }
+
+    /* Font Size Scales */
+    html[data-font="normal"] { --font-scale: 1; }
+    html[data-font="large"] { --font-scale: 1.18; }
+    html[data-font="xlarge"] { --font-scale: 1.35; }
+
+    /* Line & Letter Spacing (Dyslexia & Visual Comfort) */
+    html[data-spacing="wide"] {
+      --line-height-base: 1.95;
+      --letter-spacing-base: 0.055em;
+    }
+
+    /* Reduce Motion */
+    html[data-motion="reduced"] * {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+
+    /* ==========================================================================
+       2. RESET & BASE TYPOGRAPHY
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      font-size: calc(16px * var(--font-scale));
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-primary);
+      color: var(--text-primary);
+      line-height: var(--line-height-base);
+      letter-spacing: var(--letter-spacing-base);
+      min-height: 100vh;
+      overflow-x: hidden;
+      transition: background-color var(--transition-speed), color var(--transition-speed);
+    }
+
+    /* Focus Rings for Keyboard & Switch Navigation */
+    :focus-visible {
+      outline: 4px solid var(--focus-ring);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    /* Skip Link for Screen Readers & Keyboard Users */
+    .skip-link {
+      position: absolute;
+      top: -120px;
+      left: 16px;
+      background: var(--accent-primary);
+      color: var(--accent-primary-text);
+      font-weight: 800;
+      padding: 14px 22px;
+      border-radius: var(--radius-sm);
+      z-index: 9999;
+      text-decoration: none;
+      border: 3px solid var(--text-primary);
+    }
+    .skip-link:focus {
+      top: 16px;
+    }
+
+    /* Layout Container */
+    .container {
+      width: 100%;
+      max-width: 1240px;
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    /* ==========================================================================
+       3. HEADER & NAVIGATION
+       ========================================================================== */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background-color: var(--bg-secondary);
+      border-bottom: 3px solid var(--border-color);
+      padding: 14px 0;
+    }
+
+    .header-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+      color: var(--text-primary);
+    }
+
+    .brand-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: var(--radius-sm);
+      background: var(--accent-primary);
+      color: var(--accent-primary-text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      border: 2px solid var(--text-primary);
+    }
+
+    .brand-title {
+      font-size: 1.35rem;
+      font-weight: 900;
+      letter-spacing: -0.01em;
+      line-height: 1.15;
+    }
+
+    .brand-subtitle {
+      font-size: 0.8rem;
+      color: var(--accent-secondary);
+      font-weight: 700;
+    }
+
+    nav[aria-label="Үндсэн цэс"] {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .nav-link {
+      background: transparent;
+      color: var(--text-primary);
+      border: 2px solid transparent;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      cursor: pointer;
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all var(--transition-speed);
+    }
+
+    .nav-link:hover, .nav-link.active {
+      border-color: var(--accent-primary);
+      background: var(--bg-elevated);
+      color: var(--accent-primary);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+    }
+
+    /* ==========================================================================
+       4. BUTTONS & CONTROLS (LARGE TOUCH TARGETS >= 48px)
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      min-height: 50px;
+      padding: 12px 20px;
+      border-radius: var(--radius-sm);
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 800;
+      cursor: pointer;
+      border: 2px solid transparent;
+      text-decoration: none;
+      transition: transform var(--transition-speed), background-color var(--transition-speed), border-color var(--transition-speed);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--accent-primary);
+      color: var(--accent-primary-text);
+      border-color: var(--accent-primary);
+    }
+    .btn-primary:hover {
+      filter: brightness(1.08);
+      border-color: var(--text-primary);
+    }
+
+    .btn-secondary {
+      background: var(--accent-secondary);
+      color: var(--accent-secondary-text);
+      border-color: var(--accent-secondary);
+    }
+    .btn-secondary:hover {
+      filter: brightness(1.08);
+      border-color: var(--text-primary);
+    }
+
+    .btn-outline {
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      border-color: var(--border-color);
+    }
+    .btn-outline:hover {
+      border-color: var(--accent-primary);
+      color: var(--accent-primary);
+    }
+
+    .btn-tts-active {
+      background: var(--success) !important;
+      color: #09090B !important;
+      border-color: var(--text-primary) !important;
+    }
+
+    /* ==========================================================================
+       5. HERO & INTRO SECTION (САЙТНЫ ТАНИЛЦУУЛГА)
+       ========================================================================== */
+    .hero {
+      padding: 48px 0 36px;
+      border-bottom: 3px solid var(--border-color);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 32px;
+      align-items: center;
+    }
+
+    @media (max-width: 900px) {
+      .hero-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      border: 2px solid var(--accent-secondary);
+      color: var(--accent-secondary);
+      font-weight: 800;
+      font-size: 0.88rem;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(2rem, 4vw, 3.1rem);
+      font-weight: 900;
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span {
+      color: var(--accent-primary);
+      text-decoration: underline;
+      text-decoration-thickness: 4px;
+      text-underline-offset: 6px;
+    }
+
+    .hero-desc {
+      font-size: 1.12rem;
+      color: var(--text-secondary);
+      margin-bottom: 26px;
+      max-width: 62ch;
+    }
+
+    .hero-cta-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 24px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      padding-top: 18px;
+      border-top: 2px solid var(--border-color);
+    }
+
+    @media (max-width: 540px) {
+      .hero-stats {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .stat-box {
+      background: var(--bg-secondary);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-sm);
+      padding: 14px;
+    }
+
+    .stat-num {
+      font-size: 1.35rem;
+      font-weight: 900;
+      color: var(--accent-primary);
+    }
+
+    .stat-label {
+      font-size: 0.88rem;
+      color: var(--text-secondary);
+      font-weight: 600;
+    }
+
+    .hero-card {
+      background: var(--bg-secondary);
+      border: 3px solid var(--border-strong);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+    }
+
+    .hero-image-wrap {
+      position: relative;
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      border: 2px solid var(--border-color);
+      margin-bottom: 18px;
+      aspect-ratio: 16 / 10;
+      background: var(--bg-elevated);
+    }
+
+    .hero-image-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-card-caption {
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--text-primary);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    /* ==========================================================================
+       6. SECTION HEADERS & TABS
+       ========================================================================== */
+    section {
+      padding: 48px 0;
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    .section-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 16px;
+      margin-bottom: 28px;
+    }
+
+    .section-title {
+      font-size: clamp(1.55rem, 3vw, 2.2rem);
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .section-subtitle {
+      color: var(--text-secondary);
+      font-size: 1.02rem;
+      max-width: 65ch;
+      margin-top: 6px;
+    }
+
+    /* ==========================================================================
+       7. DYNAMIC INTERACTIVE GUIDE (ДИНАМИК ЗААВАР ХЭСЭГ)
+       ========================================================================== */
+    .guide-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+      gap: 20px;
+      margin-bottom: 28px;
+    }
+
+    .guide-card {
+      background: var(--bg-secondary);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      transition: border-color var(--transition-speed), transform var(--transition-speed);
+    }
+
+    .guide-card:hover {
+      border-color: var(--accent-primary);
+      transform: translateY(-2px);
+    }
+
+    .guide-step-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 50%;
+      background: var(--accent-primary);
+      color: var(--accent-primary-text);
+      font-weight: 900;
+      font-size: 1.1rem;
+    }
+
+    .kbd-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      background: var(--bg-elevated);
+      border: 2px solid var(--accent-secondary);
+      color: var(--accent-secondary);
+      border-radius: 6px;
+      font-family: monospace;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    /* Interactive Live Sandbox inside Guide */
+    .guide-sandbox {
+      background: var(--bg-elevated);
+      border: 3px solid var(--accent-secondary);
+      border-radius: var(--radius-md);
+      padding: 24px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+    }
+
+    /* ==========================================================================
+       8. YOUTUBE VIDEO LESSONS & CUSTOM PLAYER (ЮТҮБ СУРГАЛТ, ЗӨВЛӨГӨӨ)
+       ========================================================================== */
+    .yt-controls-bar {
+      background: var(--bg-secondary);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      margin-bottom: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .filter-btn {
+      min-height: 46px;
+      padding: 10px 18px;
+      border-radius: 999px;
+      border: 2px solid var(--border-color);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-weight: 700;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: all var(--transition-speed);
+    }
+
+    .filter-btn:hover {
+      border-color: var(--accent-primary);
+    }
+
+    .filter-btn.active {
+      background: var(--accent-primary);
+      color: var(--accent-primary-text);
+      border-color: var(--accent-primary);
+    }
+
+    .custom-yt-form {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: stretch;
+    }
+
+    .input-field {
+      flex: 1 1 280px;
+      min-height: 50px;
+      padding: 12px 16px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border-color);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-family: inherit;
+      font-size: 1rem;
+    }
+
+    .input-field::placeholder {
+      color: var(--text-muted);
+    }
+
+    .input-field:focus {
+      border-color: var(--accent-secondary);
+    }
+
+    .video-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+      gap: 22px;
+    }
+
+    .video-card {
+      background: var(--bg-secondary);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: border-color var(--transition-speed), transform var(--transition-speed);
+    }
+
+    .video-card:hover {
+      border-color: var(--accent-primary);
+      transform: translateY(-3px);
+    }
+
+    .video-thumb-wrap {
+      position: relative;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border-bottom: 2px solid var(--border-color);
+      overflow: hidden;
+    }
+
+    .video-thumb-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .video-cat-tag {
+      position: absolute;
+      top: 12px;
+      left: 12px;
+      background: var(--bg-primary);
+      color: var(--accent-primary);
+      border: 2px solid var(--accent-primary);
+      padding: 4px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 800;
+    }
+
+    .video-duration-tag {
+      position: absolute;
+      bottom: 10px;
+      right: 10px;
+      background: rgba(9, 9, 11, 0.92);
+      color: #FFFFFF;
+      border: 1px solid #FFFFFF;
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .video-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex-grow: 1;
+    }
+
+    .video-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      line-height: 1.35;
+    }
+
+    .video-desc {
+      color: var(--text-secondary);
+      font-size: 0.94rem;
+      flex-grow: 1;
+    }
+
+    .video-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 6px;
+    }
+
+    /* ==========================================================================
+       9. ACCESSIBLE PLACES DIRECTORY (ХҮРТЭЭМЖТЭЙ ОРЧНЫ МЭДЭЭЛЭЛ)
+       ========================================================================== */
+    .places-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 22px;
+    }
+
+    .place-card {
+      background: var(--bg-secondary);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .place-card:hover {
+      border-color: var(--accent-secondary);
+    }
+
+    .place-img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+      border-bottom: 2px solid var(--border-color);
+      background: var(--bg-elevated);
+    }
+
+    .place-body {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      flex-grow: 1;
+    }
+
+    .access-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .access-badge {
+      background: var(--bg-elevated);
+      color: var(--accent-secondary);
+      border: 2px solid var(--accent-secondary);
+      padding: 4px 10px;
+      border-radius: 6px;
+      font-size: 0.82rem;
+      font-weight: 800;
+    }
+
+    /* ==========================================================================
+       10. EMERGENCY & SUPPORT CONTACTS (ЯАРАЛТАЙ ТУСЛАМЖ)
+       ========================================================================== */
+    .support-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .support-card {
+      background: var(--bg-secondary);
+      border: 2px solid var(--border-color);
+      border-radius: var(--radius-md);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .support-phone {
+      font-size: 1.65rem;
+      font-weight: 900;
+      color: var(--accent-primary);
+      letter-spacing: 0.03em;
+    }
+
+    /* ==========================================================================
+       11. MODALS, SETTINGS DRAWER & SPOTLIGHT TOUR
+       ========================================================================== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.86);
+      z-index: 1000;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-dialog {
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      border: 3px solid var(--accent-primary);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 860px;
+      max-height: 92vh;
+      overflow-y: auto;
+      padding: 24px;
+      position: relative;
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--border-color);
+      margin-bottom: 20px;
+    }
+
+    .iframe-responsive {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      background: #000;
+      border: 3px solid var(--accent-secondary);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+
+    .iframe-responsive iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    /* Settings Controls Grid */
+    .settings-group {
+      margin-bottom: 22px;
+      padding-bottom: 18px;
+      border-bottom: 2px solid var(--border-color);
+    }
+
+    .settings-group:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+
+    .settings-label {
+      font-weight: 800;
+      font-size: 1.05rem;
+      margin-bottom: 12px;
+      display: block;
+    }
+
+    .option-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 10px;
+    }
+
+    .option-btn {
+      min-height: 52px;
+      padding: 12px 14px;
+      border-radius: var(--radius-sm);
+      border: 2px solid var(--border-color);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      font-weight: 800;
+      font-size: 0.92rem;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .option-btn[aria-pressed="true"] {
+      background: var(--accent-primary);
+      color: var(--accent-primary-text);
+      border-color: var(--text-primary);
+    }
+
+    /* Spotlight Guided Tour Highlight */
+    .tour-highlight {
+      position: relative;
+      z-index: 950 !important;
+      outline: 5px solid var(--accent-primary) !important;
+      outline-offset: 6px !important;
+      box-shadow: 0 0 0 9999px rgba(0, 0, 0, 0.82) !important;
+      border-radius: var(--radius-md);
+    }
+
+    .tour-popover {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: calc(100% - 32px);
+      max-width: 640px;
+      background: var(--bg-secondary);
+      color: var(--text-primary);
+      border: 3px solid var(--accent-primary);
+      border-radius: var(--radius-lg);
+      padding: 22px;
+      z-index: 1100;
+      display: none;
+    }
+
+    .tour-popover.open {
+      display: block;
+    }
+
+    /* Toast Notification */
+    .toast-banner {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: var(--accent-primary);
+      color: var(--accent-primary-text);
+      border: 3px solid var(--text-primary);
+      padding: 14px 20px;
+      border-radius: var(--radius-sm);
+      font-weight: 800;
+      z-index: 2000;
+      display: none;
+      max-width: 380px;
+    }
+
+    .toast-banner.show {
+      display: block;
+    }
+
+    /* TTS Reading Highlight */
+    .tts-speaking {
+      outline: 4px dashed var(--success) !important;
+      outline-offset: 4px;
+    }
+
+    /* Footer */
+    footer {
+      background: var(--bg-secondary);
+      padding: 36px 0;
+      color: var(--text-secondary);
+    }
+
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .privacy-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--bg-elevated);
+      border: 2px solid var(--success);
+      color: var(--text-primary);
+      padding: 10px 16px;
+      border-radius: var(--radius-sm);
+      font-weight: 700;
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <!-- Skip to Main Content -->
+  <a href="#main-content" class="skip-link">Үндсэн агуулга руу шууд шилжих</a>
+
+  <!-- Live Screen Reader Status Region -->
+  <div id="sr-announcer" class="sr-only" aria-live="polite" style="position:absolute;left:-9999px;"></div>
+
+  <!-- ========================================================================
+       HEADER & TOP NAVIGATION
+       ======================================================================== -->
+  <header id="top-header">
+    <div class="container header-inner">
+      <a href="#intro-section" class="brand" aria-label="ГҮҮР ХӨТӨЧ нүүр хэсэг">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 18V9a8 8 0 0 1 16 0v9"/>
+            <path d="M2 18h20"/>
+            <path d="M8 18v-5a4 4 0 0 1 8 0v5"/>
+          </svg>
+        </div>
+        <div>
+          <div class="brand-title">ГҮҮР ХӨТӨЧ</div>
+          <div class="brand-subtitle">Хүртээмжтэй Дижитал Туслах</div>
+        </div>
+      </a>
+
+      <nav aria-label="Үндсэн цэс">
+        <a href="#intro-section" class="nav-link">Танилцуулга</a>
+        <a href="#guide-section" class="nav-link">Заавар (Alt+1)</a>
+        <a href="#youtube-section" class="nav-link">Ютүб Сургалт (Alt+2)</a>
+        <a href="#places-section" class="nav-link">Хүртээмжтэй Орчин</a>
+        <a href="#support-section" class="nav-link">Тусламж</a>
+      </nav>
+
+      <div class="header-actions">
+        <button type="button" id="tts-toggle-btn" class="btn btn-outline" aria-pressed="false" title="Дэлгэц дээрх текстийг дуугаар унших горим">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+            <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+            <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+            <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+          </svg>
+          <span id="tts-btn-label">Дуут уншигч: Унтраалттай</span>
+        </button>
+
+        <button type="button" id="open-settings-btn" class="btn btn-primary" aria-haspopup="dialog" aria-controls="settings-modal">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+          <span>Тохиргоо (Alt+S)</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- ======================================================================
+         1. САЙТНЫ ТАНИЛЦУУЛГА (HERO & MISSION)
+         ====================================================================== -->
+    <section id="intro-section" class="hero" aria-labelledby="hero-heading">
+      <div class="container hero-grid">
+        <div>
+          <div class="badge-pill">
+            <span aria-hidden="true">♿</span> WCAG AAA Өндөр Контраст Стандарт
+          </div>
+          <h1 id="hero-heading">
+            Хүн бүрт тэгш хүртээмжтэй <span>дижитал гүүр</span>
+          </h1>
+          <p class="hero-desc">
+            <strong>«ГҮҮР ХӨТӨЧ»</strong> нь хараа, сонсгол, хөдөлгөөний бэрхшээлтэй иргэд болон тэдний гэр бүл, нийгмийн ажилтнуудад зориулсан өндөр контрасттай мэдээлэл, дохионы хэл ба технологийн Ютүб сургалт, хүртээмжтэй орчны нэгдсэн хөтөч юм.
+          </p>
+
+          <div class="hero-cta-group">
+            <button type="button" id="start-tour-btn" class="btn btn-primary">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" aria-hidden="true">
+                <circle cx="12" cy="12" r="10"></circle>
+                <polygon points="10 8 16 12 10 16 10 8"></polygon>
+              </svg>
+              Интерактив хөтөч эхлүүлэх
+            </button>
+            <a href="#youtube-section" class="btn btn-secondary">
+              Ютүб сургалт үзэх
+            </a>
+          </div>
+
+          <div class="hero-stats" aria-label="Платформын онцлог үзүүлэлтүүд">
+            <div class="stat-box">
+              <div class="stat-num">3 Горим</div>
+              <div class="stat-label">Өндөр контраст өнгөний сонголт</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">Шууд Ютүб</div>
+              <div class="stat-label">Апп доторх анхаарал сарниулахгүй тоглуулагч</div>
+            </div>
+            <div class="stat-box">
+              <div class="stat-num">100% Нууцлал</div>
+              <div class="stat-label">Бүх тохиргоо зөвхөн таны төхөөрөмжид</div>
+            </div>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Платформын зорилго ба танилцуулга">
+          <div class="hero-image-wrap">
+            <img
+              src="https://images.unsplash.com/photo-1573497620053-ea5300f94f21?auto=format&fit=crop&w=900&q=80"
+              alt="Хөгжлийн бэрхшээлтэй иргэд болон хамт олон дижитал технологи ашиглан хамтран суралцаж буй байдал"
+              onerror="this.src='https://placehold.co/800x500/18181D/FACC15?text=ГҮҮР+ХӨТӨЧ+-+Хүртээмжтэй+Нийгэм'"
+            />
+          </div>
+          <div class="hero-card-caption">
+            <span>Саадгүй харилцаа — Бие даасан амьдрал</span>
+            <button type="button" class="btn btn-outline speak-trigger" data-speak="Гүүр хөтөч платформ нь таны хараа болон унших чадварт тохируулан дэлгэцийн өнгө, үсгийн хэмжээг өөрчилж, Ютүб сургалтуудыг нэг дороос үзэх боломжийг олгоно." style="min-height:42px;padding:8px 12px;">
+              🔊 Сонсох
+            </button>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         2. ДИНАМИК ЗААВАР ХЭСЭГ (INTERACTIVE GUIDE & SHORTCUTS)
+         ====================================================================== -->
+    <section id="guide-section" aria-labelledby="guide-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="guide-heading" class="section-title">
+              <span aria-hidden="true">🧭</span> Динамик Заавар ба Ашиглах Хөтөч
+            </h2>
+            <p class="section-subtitle">
+              Сайтыг гар, дэлгэц уншигч болон мэдрэгчтэй дэлгэцээр хялбар удирдах алхамчилсан заавар.
+            </p>
+          </div>
+          <button type="button" id="guide-tour-trigger" class="btn btn-primary">
+            Алхамчилсан заавар ажиллуулах
+          </button>
+        </div>
+
+        <div class="guide-grid">
+          <article class="guide-card">
+            <div>
+              <div class="guide-step-num" aria-hidden="true">1</div>
+              <h3 style="margin:12px 0 8px;font-size:1.2rem;">Харааны Тохиргоо</h3>
+              <p style="color:var(--text-secondary);">
+                Дээд цэсний <strong>«Тохиргоо»</strong> товч эсвэл <span class="kbd-badge">Alt + S</span> товчийг дарж дэлгэцийн өнгө (Хар, Цагаан, Шар-Хар), үсгийн хэмжээ (140% хүртэл) болон мөр хоорондын зайг өөртөө тааруулна уу.
+              </p>
+            </div>
+            <button type="button" class="btn btn-outline" onclick="openSettingsModal()">Тохиргоо нээх</button>
+          </article>
+
+          <article class="guide-card">
+            <div>
+              <div class="guide-step-num" aria-hidden="true">2</div>
+              <h3 style="margin:12px 0 8px;font-size:1.2rem;">Дуут Уншигч (TTS)</h3>
+              <p style="color:var(--text-secondary);">
+                <strong>«Дуут уншигч»</strong> горимыг асааснаар дурын карт, гарчиг дээр дарах эсвэл хулганаар чиглүүлэхэд системийн дуу хоолой танд текстийг чангаар уншиж өгнө.
+              </p>
+            </div>
+            <button type="button" class="btn btn-outline" onclick="toggleTTS()">Дуут уншигч асаах/унтраах</button>
+          </article>
+
+          <article class="guide-card">
+            <div>
+              <div class="guide-step-num" aria-hidden="true">3</div>
+              <h3 style="margin:12px 0 8px;font-size:1.2rem;">Ютүб Видео Сургалт</h3>
+              <p style="color:var(--text-secondary);">
+                Дохионы хэл, дэлгэц уншигч ашиглах хичээлүүдийг сайтаас гаралгүйгээр өндөр контраст хүрээтэй цонхонд үзнэ. Мөн өөрийн хүссэн Ютүб холбоосыг хуулж тоглуулах боломжтой.
+              </p>
+            </div>
+            <a href="#youtube-section" class="btn btn-outline">Сургалт руу очих</a>
+          </article>
+
+          <article class="guide-card">
+            <div>
+              <div class="guide-step-num" aria-hidden="true">4</div>
+              <h3 style="margin:12px 0 8px;font-size:1.2rem;">Гарын Товчлолууд</h3>
+              <p style="color:var(--text-secondary);">
+                Хулгана ашиглахгүйгээр хурдан шилжих:<br/>
+                <span class="kbd-badge">Alt + 1</span> Заавар хэсэг<br/>
+                <span class="kbd-badge">Alt + 2</span> Ютүб сургалт<br/>
+                <span class="kbd-badge">Alt + S</span> Тохиргоо цонх<br/>
+                <span class="kbd-badge">Esc</span> Нээлттэй цонх хаах
+              </p>
+            </div>
+            <button type="button" class="btn btn-outline speak-trigger" data-speak="Гарын товчлолууд: Алт нэг Заавар хэсэг, Алт хоёр Ютүб сургалт, Алт Эс Тохиргоо цонх, Эскейп цонх хаах.">
+              🔊 Товчлол сонсох
+            </button>
+          </article>
+        </div>
+
+        <!-- Dynamic Interactive Font & Contrast Live Tester -->
+        <div class="guide-sandbox" role="region" aria-label="Шууд туршилтын самбар">
+          <div>
+            <strong style="font-size:1.1rem;color:var(--accent-primary);">⚡ Шуурхай Туршилт:</strong>
+            <p style="color:var(--text-secondary);margin-top:4px;">
+              Доорх товчлууруудаар үсгийн хэмжээ болон контрастыг шууд эндээс туршиж үзээрэй:
+            </p>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:10px;">
+            <button type="button" class="btn btn-outline" onclick="applySetting('font', 'normal')">Үсэг: Энгийн</button>
+            <button type="button" class="btn btn-outline" onclick="applySetting('font', 'large')">Үсэг: Том (+20%)</button>
+            <button type="button" class="btn btn-outline" onclick="applySetting('font', 'xlarge')">Үсэг: Маш Том (+40%)</button>
+            <button type="button" class="btn btn-secondary" onclick="cycleTheme()">Өнгө солих</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         3. ЮТҮБТЭЙ ШУУД ХОЛБОГДДОГ СУРГАЛТ, ЗӨВЛӨГӨӨ (IN-APP YOUTUBE HUB)
+         ====================================================================== -->
+    <section id="youtube-section" aria-labelledby="yt-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="yt-heading" class="section-title">
+              <span aria-hidden="true">📺</span> Ютүб Сургалт ба Хүртээмжийн Видео Сан
+            </h2>
+            <p class="section-subtitle">
+              Бүх видео хичээлүүд сайтаас гаралгүйгээр, зар сурталчилгааны саад багатай нууцлалын горимоор (youtube-nocookie) тоглогдоно.
+            </p>
+          </div>
+        </div>
+
+        <!-- Filter & Custom YouTube Link Loader -->
+        <div class="yt-controls-bar">
+          <div>
+            <div style="font-weight:800;margin-bottom:10px;">Ангиллаар шүүх:</div>
+            <div class="filter-pills" role="group" aria-label="Видео хичээлийн ангилал">
+              <button type="button" class="filter-btn active" data-cat="all">Бүх хичээл</button>
+              <button type="button" class="filter-btn" data-cat="sign">Дохионы хэл</button>
+              <button type="button" class="filter-btn" data-cat="tech">Дэлгэц уншигч ба Технологи</button>
+              <button type="button" class="filter-btn" data-cat="design">Хүртээмжтэй Дизайн ба Эрх</button>
+            </div>
+          </div>
+
+          <form id="custom-yt-form" class="custom-yt-form" aria-label="Ютүб холбоос шууд тоглуулах">
+            <label for="custom-yt-input" class="sr-only" style="position:absolute;left:-9999px;">Ютүб видео холбоос эсвэл ID оруулах</label>
+            <input
+              type="text"
+              id="custom-yt-input"
+              class="input-field"
+              placeholder="Дурын Ютүб холбоос (https://youtu.be/...) эсвэл ID хуулж энд тоглуулна уу..."
+              required
+            />
+            <button type="submit" class="btn btn-primary">
+              ▶ Шууд тоглуулах
+            </button>
+          </form>
+        </div>
+
+        <!-- Video Cards Grid -->
+        <div id="video-grid" class="video-grid"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         4. ХҮРТЭЭМЖТЭЙ ОРЧНЫ МЭДЭЭЛЭЛ (ACCESSIBLE PLACES DIRECTORY)
+         ====================================================================== -->
+    <section id="places-section" aria-labelledby="places-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="places-heading" class="section-title">
+              <span aria-hidden="true">🏛️</span> Хүртээмжтэй Орчин ба Үйлчилгээний Төвүүд
+            </h2>
+            <p class="section-subtitle">
+              Налуу зам, дохионы хэлний орчуулагч, брайль тэмдэглэгээтэй нийтийн үйлчилгээний газруудын мэдээлэл.
+            </p>
+          </div>
+          <div class="filter-pills" role="group" aria-label="Хүртээмжийн төрлөөр шүүх">
+            <button type="button" class="filter-btn place-filter-btn active" data-place-filter="all">Бүгд</button>
+            <button type="button" class="filter-btn place-filter-btn" data-place-filter="ramp">♿ Налуу замтай</button>
+            <button type="button" class="filter-btn place-filter-btn" data-place-filter="sign">🤟 Дохионы хэл</button>
+            <button type="button" class="filter-btn place-filter-btn" data-place-filter="braille">⠿ Брайль</button>
+          </div>
+        </div>
+
+        <div id="places-grid" class="places-grid"></div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         5. ЯАРАЛТАЙ ТУСЛАМЖ БА ЗӨВЛӨГӨӨ (EMERGENCY & SOCIAL SUPPORT)
+         ====================================================================== -->
+    <section id="support-section" aria-labelledby="support-heading">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <h2 id="support-heading" class="section-title">
+              <span aria-hidden="true">📞</span> Яаралтай Тусламж ба Нийгмийн Зөвлөгөө
+            </h2>
+            <p class="section-subtitle">
+              Нэг товшилтоор дугаар хуулах эсвэл шууд залгах боломжтой үнэ төлбөргүй тусламжийн шугамууд.
+            </p>
+          </div>
+        </div>
+
+        <div class="support-grid">
+          <article class="support-card">
+            <div>
+              <span class="access-badge">24/7 Шуурхай</span>
+              <h3 style="margin:12px 0 6px;">Онцгой Байдал ба Түргэн Тусламж</h3>
+              <div class="support-phone">101 / 102 / 103</div>
+              <p style="color:var(--text-secondary);font-size:0.92rem;margin-top:6px;">
+                Гал түймэр, цагдаа болон эмнэлгийн яаралтай түргэн тусламжийн нэгдсэн дугаар.
+              </p>
+            </div>
+            <button type="button" class="btn btn-primary copy-phone-btn" data-phone="103">Дугаар хуулах (103)</button>
+          </article>
+
+          <article class="support-card">
+            <div>
+              <span class="access-badge">Нийгмийн Халамж</span>
+              <h3 style="margin:12px 0 6px;">Хөдөлмөр, Халамжийн Мэдээлэл</h3>
+              <div class="support-phone">1800-1288</div>
+              <p style="color:var(--text-secondary);font-size:0.92rem;margin-top:6px;">
+                Хөгжлийн бэрхшээлтэй иргэдийн тэтгэмж, протез ортопед, сэргээн засах тусламжийн зөвлөгөө.
+              </p>
+            </div>
+            <button type="button" class="btn btn-outline copy-phone-btn" data-phone="1800-1288">Дугаар хуулах (1800-1288)</button>
+          </article>
+
+          <article class="support-card">
+            <div>
+              <span class="access-badge">Хууль Зүйн Туслалцаа</span>
+              <h3 style="margin:12px 0 6px;">Үнэ Төлбөргүй Өмгөөлөл</h3>
+              <div class="support-phone">1800-1982</div>
+              <p style="color:var(--text-secondary);font-size:0.92rem;margin-top:6px;">
+                Хөгжлийн бэрхшээлтэй хүний эрхийн тухай хууль болон эрх зүйн анхан шатны зөвлөгөө.
+              </p>
+            </div>
+            <button type="button" class="btn btn-outline copy-phone-btn" data-phone="1800-1982">Дугаар хуулах (1800-1982)</button>
+          </article>
+
+          <article class="support-card">
+            <div>
+              <span class="access-badge">Сэтгэл Зүйн Дэмжлэг</span>
+              <h3 style="margin:12px 0 6px;">Сэтгэцийн Эрүүл Мэндийн Шугам</h3>
+              <div class="support-phone">1800-2000</div>
+              <p style="color:var(--text-secondary);font-size:0.92rem;margin-top:6px;">
+                Сэтгэл зүйн тулгамдсан асуудал, стресс тайлах 24 цагийн мэргэжлийн зөвлөгөө.
+              </p>
+            </div>
+            <button type="button" class="btn btn-outline copy-phone-btn" data-phone="1800-2000">Дугаар хуулах (1800-2000)</button>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       FOOTER & PRIVACY ASSURANCE
+       ======================================================================== -->
+  <footer>
+    <div class="container footer-grid">
+      <div>
+        <strong style="font-size:1.15rem;color:var(--text-primary);">ГҮҮР ХӨТӨЧ — Хүртээмжтэй Дижитал ба Нийгмийн Туслах</strong>
+        <p style="margin-top:6px;font-size:0.92rem;">
+          Хөгжлийн бэрхшээлтэй иргэдийн мэдээлэл авах эрх, боловсрол, нийгмийн оролцоог дэмжих нээлттэй платформ.
+        </p>
+      </div>
+      <div class="privacy-badge" role="note">
+        <span aria-hidden="true">🔒</span>
+        <span>Мэдээллийн нууцлал: Таны тохиргоо зөвхөн таны хөтөч дээр (LocalStorage) хадгалагдах бөгөөд гадны сервер рүү мэдээлэл дамжуулахгүй.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================================
+       MODAL 1: ACCESSIBILITY SETTINGS PANEL (ТОХИРГОО ЦОНХ)
+       ======================================================================== -->
+  <div id="settings-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="settings-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="settings-modal-title" style="font-size:1.45rem;font-weight:900;">⚙️ Хүртээмжийн Тохиргоо</h2>
+        <button type="button" id="close-settings-btn" class="btn btn-outline" aria-label="Тохиргоо цонх хаах">✕ Хаах (Esc)</button>
+      </div>
+
+      <!-- Theme Switcher -->
+      <div class="settings-group">
+        <span class="settings-label">1. Дэлгэцийн Өнгө ба Контраст Горим:</span>
+        <div class="option-grid" role="group" aria-label="Өнгөний горим сонгох">
+          <button type="button" class="option-btn" data-setting="theme" data-value="dark" aria-pressed="true">
+            🌑 Харанхуй Өндөр Контраст (Үндсэн)
+          </button>
+          <button type="button" class="option-btn" data-setting="theme" data-value="light" aria-pressed="false">
+            ☀️ Цагаан Өндөр Контраст
+          </button>
+          <button type="button" class="option-btn" data-setting="theme" data-value="yellow-black" aria-pressed="false">
+            ⚡ Шар-Хар Сонгодог Горим
+          </button>
+        </div>
+      </div>
+
+      <!-- Font Size Switcher -->
+      <div class="settings-group">
+        <span class="settings-label">2. Үсгийн Хэмжээ Томруулах:</span>
+        <div class="option-grid" role="group" aria-label="Үсгийн хэмжээ сонгох">
+          <button type="button" class="option-btn" data-setting="font" data-value="normal" aria-pressed="true">
+            А — Энгийн (100%)
+          </button>
+          <button type="button" class="option-btn" data-setting="font" data-value="large" aria-pressed="false">
+            А+ — Том (120%)
+          </button>
+          <button type="button" class="option-btn" data-setting="font" data-value="xlarge" aria-pressed="false">
+            А++ — Маш Том (140%)
+          </button>
+        </div>
+      </div>
+
+      <!-- Spacing & Motion -->
+      <div class="settings-group">
+        <span class="settings-label">3. Уншихад Хялбар Болгох Нэмэлт Тохиргоо:</span>
+        <div class="option-grid">
+          <button type="button" class="option-btn" id="toggle-spacing-btn" aria-pressed="false">
+            ↕️ Мөр хоорондын зай нэмэх: Унтраалттай
+          </button>
+          <button type="button" class="option-btn" id="toggle-motion-btn" aria-pressed="false">
+            ⏸️ Хөдөлгөөн багасгах: Унтраалттай
+          </button>
+          <button type="button" class="option-btn" id="modal-tts-btn" aria-pressed="false">
+            🔊 Дуут уншигч: Унтраалттай
+          </button>
+        </div>
+      </div>
+
+      <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;margin-top:18px;">
+        <button type="button" id="reset-settings-btn" class="btn btn-outline">Анхны төлөвт оруулах</button>
+        <button type="button" id="save-close-settings-btn" class="btn btn-primary">Хадгалаад хаах</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       MODAL 2: IN-APP YOUTUBE PLAYER (ЮТҮБ ВИДЕО ТОГЛУУЛАГЧ)
+       ======================================================================== -->
+  <div id="yt-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="yt-modal-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="yt-modal-title" style="font-size:1.35rem;font-weight:900;">Ютүб Сургалт Тоглуулагч</h2>
+        <button type="button" id="close-yt-btn" class="btn btn-outline" aria-label="Видео тоглуулагч хаах">✕ Хаах (Esc)</button>
+      </div>
+
+      <div class="iframe-responsive">
+        <iframe
+          id="yt-iframe"
+          src=""
+          title="Ютүб сургалтын видео тоглуулагч"
+          allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+          allowfullscreen
+        ></iframe>
+      </div>
+
+      <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;">
+        <p id="yt-modal-desc" style="color:var(--text-secondary);font-size:0.96rem;flex:1;"></p>
+        <a id="yt-external-link" href="https://www.youtube.com" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
+          Ютүб дээр нээх ↗
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ========================================================================
+       DYNAMIC SPOTLIGHT WALKTHROUGH POPOVER (ИНТЕРАКТИВ ХӨТӨЧ)
+       ======================================================================== -->
+  <div id="tour-popover" class="tour-popover" role="dialog" aria-live="polite" aria-labelledby="tour-step-title">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px;">
+      <span id="tour-step-counter" class="badge-pill" style="margin:0;">Алхам 1 / 5</span>
+      <button type="button" id="tour-close-btn" class="btn btn-outline" style="min-height:38px;padding:6px 12px;">Хаах ✕</button>
+    </div>
+    <h3 id="tour-step-title" style="font-size:1.25rem;font-weight:900;margin-bottom:8px;color:var(--accent-primary);"></h3>
+    <p id="tour-step-text" style="color:var(--text-secondary);margin-bottom:18px;"></p>
+    <div style="display:flex;justify-content:space-between;gap:12px;">
+      <button type="button" id="tour-prev-btn" class="btn btn-outline">← Өмнөх</button>
+      <button type="button" id="tour-next-btn" class="btn btn-primary">Дараах →</button>
+    </div>
+  </div>
+
+  <!-- Toast Feedback -->
+  <div id="toast-banner" class="toast-banner" role="status" aria-live="polite"></div>
+
+  <!-- ========================================================================
+       APPLICATION LOGIC (JAVASCRIPT)
+       ======================================================================== -->
+  <script>
+    /* ------------------------------------------------------------------------
+       1. CURATED DATA: YOUTUBE VIDEOS & ACCESSIBLE PLACES
+       ------------------------------------------------------------------------ */
+    const YOUTUBE_LESSONS = [
+      {
+        id: '0FcwzMq4iWg',
+        category: 'sign',
+        categoryLabel: 'Дохионы хэл',
+        duration: '12:45',
+        title: 'Дохионы хэлний анхан шатны 25 чухал үг, мэндчилгээ',
+        desc: 'Сонсголын бэрхшээлтэй иргэдтэй өдөр тутамд ойлголцох суурь дохионуудыг тод дүрслэлтэйгээр сурах хичээл.'
+      },
+      {
+        id: 'dEbl5jvLKGQ',
+        category: 'tech',
+        categoryLabel: 'Дэлгэц уншигч ба Технологи',
+        duration: '08:30',
+        title: 'Дэлгэц уншигч (Screen Reader) хэрхэн ажилладаг вэ?',
+        desc: 'Харааны бэрхшээлтэй хэрэглэгчид гар болон дуут удирдлагаар вэб сайт, гар утсыг хэрхэн ашигладаг тухай бодит үзүүлбэр.'
+      },
+      {
+        id: '3f31oufqFSM',
+        category: 'design',
+        categoryLabel: 'Хүртээмжтэй Дизайн ба Эрх',
+        duration: '10:15',
+        title: 'Дижитал хүртээмж яагаад хүн бүрт чухал вэ?',
+        desc: 'Өндөр контраст, хадмал орчуулга, гарын удирдлага зэрэг хүртээмжийн шийдлүүд нийгэмд хэрхэн эерэг нөлөө үзүүлдэг тухай.'
+      },
+      {
+        id: 'H6u0VBqNBQ8',
+        category: 'design',
+        categoryLabel: 'Хүртээмжтэй Дизайн ба Эрх',
+        duration: '14:20',
+        title: 'Хүртээмжтэй орчин ба Инклюзив шийдлүүд',
+        desc: 'Хүн бүрийн ялгаатай хэрэгцээг тооцсон бүтээгдэхүүн, үйлчилгээ, хотын дэд бүтцийн сайн туршлагууд.'
+      }
+    ];
+
+    const ACCESSIBLE_PLACES = [
+      {
+        name: 'Үндэсний Номын Сан — Хүртээмжтэй Танхим',
+        district: 'Сүхбаатар дүүрэг, Улаанбаатар',
+        features: ['ramp', 'braille'],
+        badges: ['♿ Налуу замтай', '⠿ Брайль номтой', '🎧 Аудио номын сан'],
+        desc: 'Тэргэнцэртэй иргэдэд зориулсан стандартын налуу зам, цахилгаан шат болон брайль хэвлэмэл ном, дэлгэц томруулагч төхөөрөмжтэй.',
+        img: 'https://images.unsplash.com/photo-1521587760476-6c12a4b040da?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        name: 'Нийслэлийн Нэг Цэгийн Үйлчилгээний Төв',
+        district: 'Чингэлтэй дүүрэг, Улаанбаатар',
+        features: ['ramp', 'sign'],
+        badges: ['♿ Налуу замтай', '🤟 Дохионы хэлний орчуулагч'],
+        desc: 'Төрийн үйлчилгээ авахад дохионы хэлний онлайн болон биечилсэн орчуулагч, тусгай зориулалтын намхан үйлчилгээний цонхтой.',
+        img: 'https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=800&q=80'
+      },
+      {
+        name: 'Сэргээн Засах, Сургалт Үйлдвэрлэлийн Төв',
+        district: 'Баянгол дүүрэг, Улаанбаатар',
+        features: ['ramp', 'sign', 'braille'],
+        badges: ['♿ Бүрэн хүртээмжтэй', '🤟 Дохионы хэл', '⠿ Брайль тэмдэглэгээ'],
+        desc: 'Мэргэжлийн ур чадвар олгох сургалт, хөдөлгөөн засал, сэтгэл зүйн зөвлөгөө болон туслах хэрэгслийн засвар үйлчилгээ.',
+        img: 'https://images.unsplash.com/photo-1576091160550-2173dba999ef?auto=format&fit=crop&w=800&q=80'
+      }
+    ];
+
+    /* ------------------------------------------------------------------------
+       2. STATE & PERSISTENT SETTINGS (LOCALSTORAGE)
+       ------------------------------------------------------------------------ */
+    const DEFAULT_STATE = {
+      theme: 'dark',
+      font: 'normal',
+      spacing: 'normal',
+      motion: 'normal',
+      ttsEnabled: false
+    };
+
+    let appState = { ...DEFAULT_STATE };
+
+    function loadSettings() {
+      try {
+        const saved = localStorage.getItem('guur_hutuch_settings_v1');
+        if (saved) {
+          appState = { ...DEFAULT_STATE, ...JSON.parse(saved) };
+        }
+      } catch (e) {
+        console.warn('Тохиргоо уншихад алдаа гарлаа:', e);
+      }
+      syncUIWithState();
+    }
+
+    function saveSettings() {
+      try {
+        localStorage.setItem('guur_hutuch_settings_v1', JSON.stringify(appState));
+      } catch (e) {
+        console.warn('Тохиргоо хадгалахад алдаа гарлаа:', e);
+      }
+    }
+
+    function applySetting(key, value) {
+      appState[key] = value;
+      saveSettings();
+      syncUIWithState();
+      showToast('Тохиргоо шинэчлэгдлээ');
+    }
+
+    function syncUIWithState() {
+      const root = document.documentElement;
+      root.setAttribute('data-theme', appState.theme);
+      root.setAttribute('data-font', appState.font);
+      root.setAttribute('data-spacing', appState.spacing);
+      root.setAttribute('data-motion', appState.motion);
+
+      // Update Settings Modal Option Buttons
+      document.querySelectorAll('.option-btn[data-setting]').forEach(btn => {
+        const settingKey = btn.getAttribute('data-setting');
+        const settingVal = btn.getAttribute('data-value');
+        btn.setAttribute('aria-pressed', String(appState[settingKey] === settingVal));
+      });
+
+      // Spacing button
+      const spacingBtn = document.getElementById('toggle-spacing-btn');
+      const isWide = appState.spacing === 'wide';
+      spacingBtn.setAttribute('aria-pressed', String(isWide));
+      spacingBtn.textContent = `↕️ Мөр хоорондын зай нэмэх: ${isWide ? 'Асаалттай' : 'Унтраалттай'}`;
+
+      // Motion button
+      const motionBtn = document.getElementById('toggle-motion-btn');
+      const isReduced = appState.motion === 'reduced';
+      motionBtn.setAttribute('aria-pressed', String(isReduced));
+      motionBtn.textContent = `⏸️ Хөдөлгөөн багасгах: ${isReduced ? 'Асаалттай' : 'Унтраалттай'}`;
+
+      // TTS buttons
+      const headerTtsBtn = document.getElementById('tts-toggle-btn');
+      const headerTtsLabel = document.getElementById('tts-btn-label');
+      const modalTtsBtn = document.getElementById('modal-tts-btn');
+
+      headerTtsBtn.setAttribute('aria-pressed', String(appState.ttsEnabled));
+      modalTtsBtn.setAttribute('aria-pressed', String(appState.ttsEnabled));
+
+      if (appState.ttsEnabled) {
+        headerTtsBtn.classList.add('btn-tts-active');
+        headerTtsLabel.textContent = 'Дуут уншигч: Асаалттай';
+        modalTtsBtn.textContent = '🔊 Дуут уншигч: Асаалттай';
+      } else {
+        headerTtsBtn.classList.remove('btn-tts-active');
+        headerTtsLabel.textContent = 'Дуут уншигч: Унтраалттай';
+        modalTtsBtn.textContent = '🔊 Дуут уншигч: Унтраалттай';
+      }
+    }
+
+    function cycleTheme() {
+      const order = ['dark', 'light', 'yellow-black'];
+      const nextIdx = (order.indexOf(appState.theme) + 1) % order.length;
+      applySetting('theme', order[nextIdx]);
+    }
+
+    /* ------------------------------------------------------------------------
+       3. TEXT-TO-SPEECH (ДУУТ УНШИГЧ - WEB SPEECH API)
+       ------------------------------------------------------------------------ */
+    function speakText(text, highlightEl = null) {
+      if (!('speechSynthesis' in window)) {
+        showToast('Таны хөтөч дуут уншигчийг дэмжихгүй байна.');
+        return;
+      }
+      window.speechSynthesis.cancel();
+      document.querySelectorAll('.tts-speaking').forEach(el => el.classList.remove('tts-speaking'));
+
+      const utterance = new SpeechSynthesisUtterance(text);
+      utterance.lang = 'mn-MN';
+      utterance.rate = 0.96;
+
+      if (highlightEl) {
+        highlightEl.classList.add('tts-speaking');
+        utterance.onend = () => highlightEl.classList.remove('tts-speaking');
+        utterance.onerror = () => highlightEl.classList.remove('tts-speaking');
+      }
+
+      window.speechSynthesis.speak(utterance);
+      document.getElementById('sr-announcer').textContent = text;
+    }
+
+    function toggleTTS() {
+      appState.ttsEnabled = !appState.ttsEnabled;
+      saveSettings();
+      syncUIWithState();
+      if (appState.ttsEnabled) {
+        speakText('Дуут уншигч горим идэвхэжлээ. Та дурын карт эсвэл гарчиг дээр дарж уншуулна уу.');
+        showToast('🔊 Дуут уншигч идэвхэжлээ');
+      } else {
+        if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+        showToast('Дуут уншигч унтарлаа');
+      }
+    }
+
+    // Read cards/headings when TTS mode is ON
+    document.addEventListener('click', (e) => {
+      const speakBtn = e.target.closest('.speak-trigger');
+      if (speakBtn) {
+        const msg = speakBtn.getAttribute('data-speak');
+        if (msg) speakText(msg, speakBtn.closest('article, aside, div'));
+        return;
+      }
+
+      if (!appState.ttsEnabled) return;
+      if (e.target.closest('button, a, input, iframe')) return;
+
+      const readableBlock = e.target.closest('article, .stat-box, .hero-card, .guide-sandbox, h1, h2, p');
+      if (readableBlock) {
+        const cleanText = readableBlock.innerText.replace(/\s+/g, ' ').trim();
+        if (cleanText) speakText(cleanText, readableBlock);
+      }
+    });
+
+    /* ------------------------------------------------------------------------
+       4. RENDER YOUTUBE VIDEOS & IN-APP PLAYER
+       ------------------------------------------------------------------------ */
+    function renderVideos(category = 'all') {
+      const grid = document.getElementById('video-grid');
+      const filtered = category === 'all'
+        ? YOUTUBE_LESSONS
+        : YOUTUBE_LESSONS.filter(v => v.category === category);
+
+      grid.innerHTML = filtered.map(video => `
+        <article class="video-card">
+          <div class="video-thumb-wrap">
+            <img
+              src="https://img.youtube.com/vi/${video.id}/hqdefault.jpg"
+              alt="${video.title} хичээлийн зураг"
+              onerror="this.src='https://placehold.co/640x360/18181D/FACC15?text=Ютүб+Сургалт'"
+            />
+            <span class="video-cat-tag">${video.categoryLabel}</span>
+            <span class="video-duration-tag">${video.duration}</span>
+          </div>
+          <div class="video-body">
+            <h3 class="video-title">${video.title}</h3>
+            <p class="video-desc">${video.desc}</p>
+            <div class="video-actions">
+              <button
+                type="button"
+                class="btn btn-primary"
+                style="flex:1;"
+                onclick="openYouTubePlayer('${video.id}', '${video.title.replace(/'/g, "\\'")}', '${video.desc.replace(/'/g, "\\'")}')"
+              >
+                ▶ Энд үзэх
+              </button>
+              <button
+                type="button"
+                class="btn btn-outline speak-trigger"
+                data-speak="${video.title}. ${video.desc}"
+                aria-label="Тайлбар сонсох"
+              >
+                🔊
+              </button>
+            </div>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function extractYouTubeId(input) {
+      const trimmed = input.trim();
+      if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+      const regExp = /(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/;
+      const match = trimmed.match(regExp);
+      return match ? match[1] : null;
+    }
+
+    function openYouTubePlayer(videoId, title = 'Ютүб Видео Хичээл', desc = 'Сайтын дотоод өндөр контраст тоглуулагчаар тоглуулж байна.') {
+      const modal = document.getElementById('yt-modal');
+      const iframe = document.getElementById('yt-iframe');
+      document.getElementById('yt-modal-title').textContent = title;
+      document.getElementById('yt-modal-desc').textContent = desc;
+      document.getElementById('yt-external-link').href = `https://www.youtube.com/watch?v=${videoId}`;
+
+      iframe.src = `https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&cc_load_policy=1`;
+      modal.classList.add('open');
+      document.getElementById('close-yt-btn').focus();
+    }
+
+    function closeYouTubePlayer() {
+      const modal = document.getElementById('yt-modal');
+      const iframe = document.getElementById('yt-iframe');
+      iframe.src = '';
+      modal.classList.remove('open');
+    }
+
+    /* ------------------------------------------------------------------------
+       5. RENDER ACCESSIBLE PLACES
+       ------------------------------------------------------------------------ */
+    function renderPlaces(filter = 'all') {
+      const grid = document.getElementById('places-grid');
+      const filtered = filter === 'all'
+        ? ACCESSIBLE_PLACES
+        : ACCESSIBLE_PLACES.filter(p => p.features.includes(filter));
+
+      grid.innerHTML = filtered.map(place => `
+        <article class="place-card">
+          <img
+            class="place-img"
+            src="${place.img}"
+            alt="${place.name} барилгын орчин"
+            onerror="this.src='https://placehold.co/640x400/18181D/38BDF8?text=Хүртээмжтэй+Орчин'"
+          />
+          <div class="place-body">
+            <div style="font-size:0.86rem;font-weight:700;color:var(--accent-primary);">📍 ${place.district}</div>
+            <h3 style="font-size:1.18rem;font-weight:800;">${place.name}</h3>
+            <div class="access-badges">
+              ${place.badges.map(b => `<span class="access-badge">${b}</span>`).join('')}
+            </div>
+            <p style="color:var(--text-secondary);font-size:0.94rem;flex-grow:1;">${place.desc}</p>
+            <button type="button" class="btn btn-outline speak-trigger" data-speak="${place.name}. Байршил: ${place.district}. ${place.desc}">
+              🔊 Мэдээлэл сонсох
+            </button>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    /* ------------------------------------------------------------------------
+       6. DYNAMIC SPOTLIGHT WALKTHROUGH TOUR (ДИНАМИК ЗААВАР ХӨТӨЧ)
+       ------------------------------------------------------------------------ */
+    const TOUR_STEPS = [
+      {
+        target: '#open-settings-btn',
+        title: '1. Хүртээмжийн Тохиргооны Цэс',
+        text: 'Энд дарж дэлгэцийн контраст өнгө (Харанхуй, Цагаан, Шар-Хар), үсгийн хэмжээ болон мөр хоорондын зайг өөрт тохируулан өөрчилнө.'
+      },
+      {
+        target: '#tts-toggle-btn',
+        title: '2. Дуут Уншигч Туслах',
+        text: 'Энэ товчийг асаавал дэлгэц дээрх дурын мэдээлэл, карт дээр дарахад танд дуу хоолойгоор чанга уншиж өгнө.'
+      },
+      {
+        target: '#guide-section',
+        title: '3. Динамик Заавар ба Гарын Товчлол',
+        text: 'Хулгана ашиглахгүйгээр Alt+1, Alt+2, Alt+S товчлолуудаар бүх хэсэг рүү хурдан шилжих зааврыг эндээс харна уу.'
+      },
+      {
+        target: '#youtube-section',
+        title: '4. Ютүбтэй Шууд Холбогдох Сургалт',
+        text: 'Дохионы хэл, дэлгэц уншигчийн видео хичээлүүдийг сайтаас гаралгүй үзэх эсвэл өөрийн Ютүб холбоосыг хуулж тоглуулах боломжтой.'
+      },
+      {
+        target: '#support-section',
+        title: '5. Яаралтай Тусламж ба Нийгмийн Дэмжлэг',
+        text: 'Халамж, хууль зүй, сэтгэл зүй болон яаралтай тусламжийн дугааруудыг нэг товшилтоор хуулж ашиглаарай.'
+      }
+    ];
+
+    let currentTourIndex = 0;
+
+    function startGuidedTour() {
+      currentTourIndex = 0;
+      document.getElementById('tour-popover').classList.add('open');
+      showTourStep(0);
+    }
+
+    function showTourStep(idx) {
+      document.querySelectorAll('.tour-highlight').forEach(el => el.classList.remove('tour-highlight'));
+      const step = TOUR_STEPS[idx];
+      const targetEl = document.querySelector(step.target);
+
+      if (targetEl) {
+        targetEl.classList.add('tour-highlight');
+        targetEl.scrollIntoView({ behavior: appState.motion === 'reduced' ? 'auto' : 'smooth', block: 'center' });
+      }
+
+      document.getElementById('tour-step-counter').textContent = `Алхам ${idx + 1} / ${TOUR_STEPS.length}`;
+      document.getElementById('tour-step-title').textContent = step.title;
+      document.getElementById('tour-step-text').textContent = step.text;
+
+      document.getElementById('tour-prev-btn').disabled = idx === 0;
+      document.getElementById('tour-next-btn').textContent = idx === TOUR_STEPS.length - 1 ? 'Дуусгах ✓' : 'Дараах →';
+
+      if (appState.ttsEnabled) {
+        speakText(`${step.title}. ${step.text}`);
+      }
+    }
+
+    function endGuidedTour() {
+      document.querySelectorAll('.tour-highlight').forEach(el => el.classList.remove('tour-highlight'));
+      document.getElementById('tour-popover').classList.remove('open');
+    }
+
+    /* ------------------------------------------------------------------------
+       7. MODAL CONTROLS, CLIPBOARD & KEYBOARD SHORTCUTS
+       ------------------------------------------------------------------------ */
+    function openSettingsModal() {
+      const modal = document.getElementById('settings-modal');
+      modal.classList.add('open');
+      document.getElementById('close-settings-btn').focus();
+    }
+
+    function closeSettingsModal() {
+      document.getElementById('settings-modal').classList.remove('open');
+      document.getElementById('open-settings-btn').focus();
+    }
+
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast-banner');
+      toast.textContent = message;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => toast.classList.remove('show'), 3200);
+    }
+
+    function copyTextToClipboard(text) {
+      const temp = document.createElement('textarea');
+      temp.value = text;
+      temp.style.position = 'fixed';
+      temp.style.opacity = '0';
+      document.body.appendChild(temp);
+      temp.select();
+      try {
+        document.execCommand('copy');
+        showToast(`📋 "${text}" дугаар хуулагдлаа!`);
+      } catch (err) {
+        showToast(`Дугаар: ${text}`);
+      }
+      document.body.removeChild(temp);
+    }
+
+    /* ------------------------------------------------------------------------
+       8. EVENT LISTENERS INITIALIZATION
+       ------------------------------------------------------------------------ */
+    document.addEventListener('DOMContentLoaded', () => {
+      loadSettings();
+      renderVideos('all');
+      renderPlaces('all');
+
+      // Header & Modal Buttons
+      document.getElementById('open-settings-btn').addEventListener('click', openSettingsModal);
+      document.getElementById('close-settings-btn').addEventListener('click', closeSettingsModal);
+      document.getElementById('save-close-settings-btn').addEventListener('click', closeSettingsModal);
+      document.getElementById('tts-toggle-btn').addEventListener('click', toggleTTS);
+      document.getElementById('modal-tts-btn').addEventListener('click', toggleTTS);
+
+      // Settings Options
+      document.querySelectorAll('.option-btn[data-setting]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          applySetting(btn.getAttribute('data-setting'), btn.getAttribute('data-value'));
+        });
+      });
+
+      document.getElementById('toggle-spacing-btn').addEventListener('click', () => {
+        applySetting('spacing', appState.spacing === 'wide' ? 'normal' : 'wide');
+      });
+
+      document.getElementById('toggle-motion-btn').addEventListener('click', () => {
+        applySetting('motion', appState.motion === 'reduced' ? 'normal' : 'reduced');
+      });
+
+      document.getElementById('reset-settings-btn').addEventListener('click', () => {
+        appState = { ...DEFAULT_STATE };
+        saveSettings();
+        syncUIWithState();
+        showToast('Бүх тохиргоо анхны төлөвт орлоо');
+      });
+
+      // YouTube Category Filters
+      document.querySelectorAll('.filter-btn[data-cat]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.filter-btn[data-cat]').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderVideos(btn.getAttribute('data-cat'));
+        });
+      });
+
+      // Custom YouTube Link Form
+      document.getElementById('custom-yt-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const rawInput = document.getElementById('custom-yt-input').value;
+        const vidId = extractYouTubeId(rawInput);
+        if (!vidId) {
+          showToast('⚠️ Зөв Ютүб холбоос эсвэл 11 тэмдэгт бүхий ID оруулна уу.');
+          return;
+        }
+        openYouTubePlayer(vidId, 'Таны оруулсан Ютүб видео', 'Хэрэглэгчийн холбоосоор шууд тоглуулж байна.');
+      });
+
+      document.getElementById('close-yt-btn').addEventListener('click', closeYouTubePlayer);
+
+      // Places Filters
+      document.querySelectorAll('.place-filter-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.place-filter-btn').forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          renderPlaces(btn.getAttribute('data-place-filter'));
+        });
+      });
+
+      // Copy Emergency Numbers
+      document.querySelectorAll('.copy-phone-btn').forEach(btn => {
+        btn.addEventListener('click', () => {
+          copyTextToClipboard(btn.getAttribute('data-phone'));
+        });
+      });
+
+      // Guided Tour Events
+      document.getElementById('start-tour-btn').addEventListener('click', startGuidedTour);
+      document.getElementById('guide-tour-trigger').addEventListener('click', startGuidedTour);
+      document.getElementById('tour-close-btn').addEventListener('click', endGuidedTour);
+
+      document.getElementById('tour-prev-btn').addEventListener('click', () => {
+        if (currentTourIndex > 0) {
+          currentTourIndex--;
+          showTourStep(currentTourIndex);
+        }
+      });
+
+      document.getElementById('tour-next-btn').addEventListener('click', () => {
+        if (currentTourIndex < TOUR_STEPS.length - 1) {
+          currentTourIndex++;
+          showTourStep(currentTourIndex);
+        } else {
+          endGuidedTour();
+          showToast('🎉 Интерактив хөтөч амжилттай дууслаа!');
+        }
+      });
+
+      // Close Modals on Backdrop Click
+      document.getElementById('settings-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'settings-modal') closeSettingsModal();
+      });
+      document.getElementById('yt-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'yt-modal') closeYouTubePlayer();
+      });
+
+      // Global Keyboard Shortcuts
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+          closeSettingsModal();
+          closeYouTubePlayer();
+          endGuidedTour();
+        }
+        if (e.altKey && e.key.toLowerCase() === 's') {
+          e.preventDefault();
+          openSettingsModal();
+        }
+        if (e.altKey && e.key === '1') {
+          e.preventDefault();
+          document.getElementById('guide-section').scrollIntoView({ behavior: 'smooth' });
+        }
+        if (e.altKey && e.key === '2') {
+          e.preventDefault();
+          document.getElementById('youtube-section').scrollIntoView({ behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
